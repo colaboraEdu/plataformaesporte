@@ -11,7 +11,7 @@ psycopg2-binary==2.9.10
 # Auth & Security
 python-jose[cryptography]==3.3.0
 passlib[bcrypt]==1.7.4
-python-multipart==0.0.19
+python-multipart==0.0.32
 pyotp==2.9.0
 qrcode==8.0
 Pillow==11.1.0
