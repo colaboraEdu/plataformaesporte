@@ -1,0 +1,66 @@
+{
+  "§30_CDN_Config": "CloudFront CDN configuration for BetVision AI",
+  "distribution": {
+    "enabled": true,
+    "price_class": "PriceClass_100",
+    "origins": [
+      {
+        "id": "betvision-s3",
+        "domain": "betvision-assets-production.s3.amazonaws.com",
+        "path": "/static"
+      },
+      {
+        "id": "betvision-api",
+        "domain": "api.betvision.ai",
+        "custom_origin": true,
+        "protocol": "https-only"
+      }
+    ],
+    "cache_behaviors": [
+      {
+        "path": "/static/*",
+        "origin": "betvision-s3",
+        "min_ttl": 86400,
+        "default_ttl": 604800,
+        "max_ttl": 2592000,
+        "compress": true,
+        "allowed_methods": ["GET", "HEAD"]
+      },
+      {
+        "path": "/api/v1/catalog/*",
+        "origin": "betvision-api",
+        "min_ttl": 300,
+        "default_ttl": 900,
+        "max_ttl": 3600,
+        "compress": true,
+        "allowed_methods": ["GET", "HEAD"],
+        "cache_policy": "Managed-CachingOptimized"
+      },
+      {
+        "path": "/api/v1/opportunities*",
+        "origin": "betvision-api",
+        "min_ttl": 60,
+        "default_ttl": 120,
+        "max_ttl": 300,
+        "compress": true
+      },
+      {
+        "path": "/_next/static/*",
+        "origin": "betvision-s3",
+        "min_ttl": 86400,
+        "default_ttl": 2592000,
+        "max_ttl": 31536000,
+        "compress": true
+      }
+    ],
+    "geo_restrictions": {
+      "type": "whitelist",
+      "countries": ["BR", "US", "GB", "ES", "IT", "DE", "FR", "PT", "NL", "AR", "UY"]
+    },
+    "logging": {
+      "enabled": true,
+      "bucket": "betvision-logs",
+      "prefix": "cdn/"
+    }
+  }
+}

@@ -1,0 +1,103 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: betvision-postgres
+    environment:
+      POSTGRES_USER: betvision
+      POSTGRES_PASSWORD: betvision_dev
+      POSTGRES_DB: betvision
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U betvision"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - betvision-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: betvision-redis
+    ports:
+      - "6381:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - betvision-net
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: betvision-backend
+    command: >
+      sh -c "alembic upgrade head && python seeds/run.py && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://betvision:betvision_dev@postgres:5432/betvision
+      - DATABASE_URL_SYNC=postgresql://betvision:betvision_dev@postgres:5432/betvision
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/1
+      - CELERY_RESULT_BACKEND=redis://redis:6379/2
+      - SECRET_KEY=docker-dev-secret-key-change-in-production-32c
+      - ENVIRONMENT=development
+      - DEBUG=false
+      - CORS_ORIGINS=["http://localhost:3100","http://127.0.0.1:3100"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - betvision-net
+
+  celery_worker:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: betvision-celery
+    command: celery -A app.tasks.celery_app worker --loglevel=info
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://betvision:betvision_dev@postgres:5432/betvision
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/1
+      - CELERY_RESULT_BACKEND=redis://redis:6379/2
+      - SECRET_KEY=docker-dev-secret-key-change-in-production-32c
+    depends_on:
+      - redis
+      - postgres
+    networks:
+      - betvision-net
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+      target: development
+    container_name: betvision-frontend
+    command: npm run dev -- -p 3100
+    ports:
+      - "3100:3100"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://backend:8000
+      - NODE_ENV=development
+    depends_on:
+      - backend
+    networks:
+      - betvision-net
+
+volumes:
+  postgres_data:
+
+networks:
+  betvision-net:
+    driver: bridge

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Husky pre-commit hook — lint staged files
+
+cd frontend && npx lint-staged
+cd ../backend && .venv/bin/ruff check app/ --fix

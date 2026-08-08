@@ -1,0 +1,36 @@
+#!/bin/bash
+# Git hook: Validate commit message format (Conventional Commits)
+
+COMMIT_MSG=$(cat "$1")
+
+# Valid patterns
+PATTERNS=(
+  "^feat(\(.*\))?: .+"
+  "^fix(\(.*\))?: .+"
+  "^docs(\(.*\))?: .+"
+  "^test(\(.*\))?: .+"
+  "^refactor(\(.*\))?: .+"
+  "^chore(\(.*\))?: .+"
+  "^style(\(.*\))?: .+"
+  "^perf(\(.*\))?: .+"
+  "^ci(\(.*\))?: .+"
+  "^build(\(.*\))?: .+"
+  "^revert: .+"
+  "^Merge .+"
+)
+
+for pattern in "${PATTERNS[@]}"; do
+  if echo "$COMMIT_MSG" | grep -qE "$pattern"; then
+    exit 0
+  fi
+done
+
+echo "❌ Invalid commit message format!"
+echo ""
+echo "Expected: <type>: <description>"
+echo "Types: feat, fix, docs, test, refactor, chore, style, perf, ci, build"
+echo ""
+echo "Example: feat: add opportunity ranking algorithm"
+echo ""
+echo "Your commit: $COMMIT_MSG"
+exit 1

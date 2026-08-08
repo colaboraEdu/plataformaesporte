@@ -1,0 +1,29 @@
+# Code Owners — automatic PR review assignment
+
+# Core platform
+*                           @tech-lead
+
+# Backend
+/backend/                   @tech-lead @backend-team
+/backend/app/api/           @tech-lead @backend-team
+/backend/app/models/        @tech-lead @backend-team
+/backend/app/ml/            @tech-lead @ml-team
+
+# Frontend
+/frontend/                  @tech-lead @frontend-team
+/frontend/src/app/          @tech-lead @frontend-team
+/frontend/src/components/   @tech-lead @frontend-team
+
+# Infrastructure
+/infra/                     @tech-lead @devops-team
+/docker/                    @tech-lead @devops-team
+/.github/workflows/         @tech-lead @devops-team
+
+# Documentation
+/docs/                      @tech-lead
+/README.md                  @tech-lead
+/CHANGELOG.md               @tech-lead
+
+# Security
+/SECURITY.md                @tech-lead @security-team
+/docs/security/             @tech-lead @security-team

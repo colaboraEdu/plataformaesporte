@@ -1,0 +1,141 @@
+/** Simple i18n for BetVision AI — pt-BR (default), en, es */
+
+const translations: Record<string, Record<string, string>> = {
+  "pt-BR": {
+    "app.name": "BetVision AI",
+    "app.tagline": "Inteligência Esportiva",
+    "nav.dashboard": "Dashboard",
+    "nav.opportunities": "Oportunidades",
+    "nav.matches": "Jogos",
+    "nav.strategies": "Estratégias",
+    "nav.backtesting": "Backtesting",
+    "nav.history": "Histórico",
+    "nav.bankroll": "Banca",
+    "nav.alerts": "Alertas",
+    "nav.favorites": "Favoritos",
+    "nav.profile": "Perfil",
+    "nav.settings": "Configurações",
+    "nav.login": "Entrar",
+    "nav.register": "Criar Conta",
+    "nav.logout": "Sair",
+    "home.hero.title": "Transformamos dados em decisões",
+    "home.hero.subtitle": "Plataforma premium de inteligência esportiva. Análise probabilística avançada, machine learning e transparência total para apostas de valor.",
+    "home.cta.start": "Começar Gratuitamente",
+    "home.cta.demo": "Ver Demonstração",
+    "dashboard.title": "Dashboard",
+    "dashboard.subtitle": "Visão geral das melhores oportunidades",
+    "dashboard.matches_today": "Partidas Hoje",
+    "dashboard.live_now": "ao vivo agora",
+    "dashboard.opportunities": "Oportunidades",
+    "dashboard.top_score": "Melhor Score",
+    "dashboard.roi": "ROI Estimado",
+    "opportunities.title": "Oportunidades",
+    "opportunities.subtitle": "Melhores oportunidades identificadas pelo motor BetVision",
+    "common.score": "Score",
+    "common.ev": "Valor Esperado",
+    "common.probability": "Probabilidade",
+    "common.confidence": "Confiança",
+    "common.risk": "Risco",
+    "common.odd": "Odd",
+    "common.market": "Mercado",
+    "common.selection": "Seleção",
+    "common.loading": "Carregando...",
+    "common.no_results": "Nenhum resultado encontrado",
+    "common.save": "Salvar",
+    "common.cancel": "Cancelar",
+    "common.delete": "Excluir",
+    "common.edit": "Editar",
+    "common.create": "Criar",
+    "responsible.disclaimer": "Probabilidades não garantem resultados. Aposte com responsabilidade.",
+  },
+  "en": {
+    "app.name": "BetVision AI",
+    "app.tagline": "Sports Intelligence",
+    "nav.dashboard": "Dashboard",
+    "nav.opportunities": "Opportunities",
+    "nav.matches": "Matches",
+    "nav.strategies": "Strategies",
+    "nav.backtesting": "Backtesting",
+    "nav.history": "History",
+    "nav.bankroll": "Bankroll",
+    "nav.alerts": "Alerts",
+    "nav.favorites": "Favorites",
+    "nav.profile": "Profile",
+    "nav.settings": "Settings",
+    "nav.login": "Sign In",
+    "nav.register": "Sign Up",
+    "nav.logout": "Logout",
+    "home.hero.title": "We turn data into decisions",
+    "home.hero.subtitle": "Premium sports intelligence platform. Advanced probabilistic analysis, machine learning and full transparency for value betting.",
+    "home.cta.start": "Start Free",
+    "home.cta.demo": "View Demo",
+    "dashboard.title": "Dashboard",
+    "dashboard.subtitle": "Overview of the best opportunities",
+    "dashboard.matches_today": "Matches Today",
+    "dashboard.live_now": "live now",
+    "dashboard.opportunities": "Opportunities",
+    "dashboard.top_score": "Top Score",
+    "dashboard.roi": "Estimated ROI",
+    "opportunities.title": "Opportunities",
+    "opportunities.subtitle": "Best opportunities identified by BetVision engine",
+    "common.score": "Score",
+    "common.ev": "Expected Value",
+    "common.probability": "Probability",
+    "common.confidence": "Confidence",
+    "common.risk": "Risk",
+    "common.odd": "Odds",
+    "common.market": "Market",
+    "common.selection": "Selection",
+    "common.loading": "Loading...",
+    "common.no_results": "No results found",
+    "common.save": "Save",
+    "common.cancel": "Cancel",
+    "common.delete": "Delete",
+    "common.edit": "Edit",
+    "common.create": "Create",
+    "responsible.disclaimer": "Probabilities do not guarantee results. Bet responsibly.",
+  },
+  "es": {
+    "app.name": "BetVision AI",
+    "app.tagline": "Inteligencia Deportiva",
+    "nav.dashboard": "Panel",
+    "nav.opportunities": "Oportunidades",
+    "nav.matches": "Partidos",
+    "nav.strategies": "Estrategias",
+    "nav.backtesting": "Backtesting",
+    "nav.history": "Historial",
+    "nav.bankroll": "Banca",
+    "nav.alerts": "Alertas",
+    "nav.favorites": "Favoritos",
+    "nav.profile": "Perfil",
+    "nav.settings": "Configuración",
+    "nav.login": "Entrar",
+    "nav.register": "Registrarse",
+    "nav.logout": "Salir",
+    "home.hero.title": "Transformamos datos en decisiones",
+    "home.hero.subtitle": "Plataforma premium de inteligencia deportiva. Análisis probabilístico avanzado, machine learning y transparencia total para apuestas de valor.",
+    "home.cta.start": "Comenzar Gratis",
+    "home.cta.demo": "Ver Demo",
+    "responsible.disclaimer": "Las probabilidades no garantizan resultados. Apueste con responsabilidad.",
+  },
+};
+
+const defaultLocale = "pt-BR";
+
+export function t(key: string, locale?: string): string {
+  const loc = locale || (typeof window !== "undefined" ? localStorage.getItem("locale") || defaultLocale : defaultLocale);
+  return translations[loc]?.[key] || translations[defaultLocale]?.[key] || key;
+}
+
+export function setLocale(locale: string): void {
+  if (typeof window !== "undefined") {
+    localStorage.setItem("locale", locale);
+  }
+}
+
+export function getLocale(): string {
+  if (typeof window !== "undefined") {
+    return localStorage.getItem("locale") || defaultLocale;
+  }
+  return defaultLocale;
+}
